@@ -14,7 +14,7 @@ export type GrullyCommandsOptions<C extends Context> = {
      * 
      * Must contain a `locales` object mapping full keys (e.g., `"start_commands/help"`) to language-specific description factories.
      */
-    i18n: Omit<GrullyI18nFlavor['i18n'], 'languageCode'>
+    i18n: Pick<GrullyI18nFlavor['i18n'], 'locales' | 'availableLanguages'>
     /**
      * An array of command groups created via `@grammyjs/commands`. 
      * 

@@ -21,8 +21,10 @@ export const i18nCommands = <C extends Context>({
 
         for (const command of commands) {
             const name = command.stringName
-            const fullKey = `${startKey}${separator}${name}`
-            
+            const fullKey = startKey
+                ? `${startKey}${separator}${name}`
+                : name
+
             const langs = locales[fullKey]
             if(!langs) continue
 
